@@ -1,0 +1,28 @@
+# Core ML
+pandas
+numpy
+scikit-learn
+imbalanced-learn
+xgboost
+lightgbm
+
+# Explainability & tuning
+shap
+optuna
+
+# Experiment tracking
+mlflow
+
+# Plotting
+matplotlib
+seaborn
+
+# Serving & demo
+fastapi
+uvicorn[standard]
+pydantic
+streamlit
+joblib
+
+# Agentic (Phase 4) — local LLM via Ollama HTTP API (no cloud key needed)
+httpx

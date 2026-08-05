@@ -1,0 +1,36 @@
+{
+  "class_balance": {
+    "0": 0.9188,
+    "1": 0.0812
+  },
+  "trivial_accuracy_baseline": 0.9188,
+  "single_feature_auc": {
+    "credit_score": 0.98,
+    "credit_limit_used(%)": 0.851,
+    "prev_defaults": 0.834,
+    "default_in_last_6months": 0.811,
+    "no_of_days_employed": 0.593,
+    "migrant_worker": 0.524,
+    "no_of_children": 0.522,
+    "net_yearly_income": 0.522,
+    "credit_limit": 0.513,
+    "total_family_members": 0.508,
+    "age": 0.501,
+    "yearly_debt_payments": 0.5
+  },
+  "outcome_leakage": {
+    "prev_defaults": {
+      "default_rate_when_positive": 1.0
+    },
+    "default_in_last_6months": {
+      "default_rate_when_positive": 1.0
+    }
+  },
+  "default_rate_by_credit_score_band": {
+    "(0, 500]": 1.0,
+    "(500, 600]": 1.0,
+    "(600, 700]": 0.202,
+    "(700, 800]": 0.0,
+    "(800, 900]": 0.0
+  }
+}
