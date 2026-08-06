@@ -44,8 +44,20 @@ def _build_user_prompt(result: dict) -> str:
         f"Decision: {decision.upper()}.\n"
         f"Estimated probability of default: {prob:.0%}.\n"
         f"The main factors, most important first:\n" + "\n".join(drivers) + "\n\n"
-        f"Write the adverse-action notice."
+        f"Write the letter now:"
     )
+
+
+# Small local models sometimes over-refuse on financial wording. If the reply
+# looks like a refusal, we discard it and use the deterministic template so the
+# system ALWAYS returns a usable notice.
+_REFUSAL_MARKERS = ("i cannot", "i can't", "i'm not able", "i am not able",
+                    "cannot write", "unable to")
+
+
+def _looks_like_refusal(text: str) -> bool:
+    low = text.lower()
+    return any(m in low for m in _REFUSAL_MARKERS)
 
 
 def _fallback(result: dict) -> str:
@@ -79,7 +91,10 @@ def explain_decision(result: dict, model: str = OLLAMA_MODEL) -> str:
             timeout=120,
         )
         resp.raise_for_status()
-        return resp.json()["message"]["content"].strip()
+        text = resp.json()["message"]["content"].strip()
+        if not text or _looks_like_refusal(text):
+            return _fallback(result)
+        return text
     except Exception as e:  # Ollama not running, model missing, etc.
         return _fallback(result) + f"\n\n[note: local LLM unavailable ({type(e).__name__}); template used]"
 
